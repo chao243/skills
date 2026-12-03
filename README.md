@@ -66,8 +66,19 @@ gemini skills install https://github.com/chao243/skills.git --path plugins/chao2
 
 ## 技能
 
+- [`gpt-dev`](plugins/chao243-skills/skills/gpt-dev/SKILL.md) 面向 OpenAI GPT 的开发编码准则，涵盖代码可读性、并发一致性、中文注释和交付验证。在 Claude Code、Codex 和 omp 中仅手动触发。
 - [`herdr-omp`](plugins/chao243-skills/skills/herdr-omp/SKILL.md) 通过 `hc` 在后台运行和管理 omp agent。
 - [`maintain-agent-skills`](plugins/chao243-skills/skills/maintain-agent-skills/SKILL.md) 帮助新增、修改和验证可在多个 agent 中分发的技能。
+
+### 手动调用开发编码准则
+
+| 客户端 | 安装后在对话中调用 |
+| --- | --- |
+| Claude Code | 插件安装用 `/chao243-skills:gpt-dev`，独立安装用 `/gpt-dev`。 |
+| Codex | 在输入框用 `$` 选择技能，或从 `/skills` 选择。插件安装显示为 `chao243-skills:gpt-dev`，独立安装显示为 `gpt-dev`。 |
+| omp | 输入 `/skill:gpt-dev`，可在后面附上任务。 |
+
+手动触发由各客户端实现。其他客户端若没有相应的调用控制，可以在需要时让 agent 直接读取该技能的 `SKILL.md`。
 
 ## 新增技能
 
