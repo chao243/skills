@@ -1,0 +1,20 @@
+{
+  "name": "chao243",
+  "owner": {
+    "name": "chao243"
+  },
+  "description": "Reusable skills by chao243 for omp.",
+  "plugins": [
+    {
+      "name": "chao243-skills",
+      "description": "Reusable skills for AI coding agents.",
+      "source": "./plugins/chao243-skills"
+    },
+    {
+      "name": "herdr-omp",
+      "version": "0.1.0",
+      "description": "Run omp agents in the background with herdr-core.",
+      "source": "./plugins/herdr-omp"
+    }
+  ]
+}

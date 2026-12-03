@@ -1,6 +1,8 @@
 ---
 name: herdr-omp
 description: Run interactive omp agents in the background through herdr-core's hc CLI (no pane/TUI), then send tasks, read output, attach, and exit. Includes the omp-fast and omp-worker presets.
+metadata:
+  internal: "true"
 ---
 
 # 用 herdr-core 后台运行 omp agent
@@ -11,12 +13,18 @@ description: Run interactive omp agents in the background through herdr-core's h
 
 ## 预设
 
-`~/.omp/agent/config.yml` 已配置：
+使用仓库的 OMP 安装脚本时，以下预设会自动补入当前 OMP profile 的用户配置，已有同名预设会保留。
 
 | preset | 模型 | thinking |
 |---|---|---|
 | `omp-fast` | `iplay/iplay-ds-v4-flash` | `high` |
 | `omp-worker` | `magpie/codex/gpt-6.2-sol` | `high` |
+
+通过 OMP 原生市场命令安装 `herdr-omp@chao243` 后，可在本技能目录用 Node.js 补齐预设：
+
+```sh
+node scripts/setup-omp.mjs
+```
 
 ## 启动
 

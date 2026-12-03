@@ -38,14 +38,24 @@ codex plugin marketplace add chao243/skills
 codex plugin add chao243-skills@chao243
 ```
 
-**omp** 默认安装到用户级。加 `--scope project` 可限定到当前项目。
+**omp** 用仓库的安装脚本安装用户级插件 `chao243-skills@chao243` 和 `herdr-omp@chao243`，并为当前 OMP profile 补齐 `omp-fast` 和 `omp-worker`。需要 `omp` 和 Node.js。
+
+```bash
+git clone https://github.com/chao243/skills.git
+cd skills
+node plugins/herdr-omp/skills/herdr-omp/scripts/setup-omp.mjs --install
+```
+
+脚本默认从 GitHub 添加 `chao243` 市场。要从当前仓库安装，在本仓库根目录运行同一条命令，并在 `--install` 后加 `"$PWD"`。脚本复用已配置的 `chao243` 市场，保留已有同名预设。安装后可用 `omp skill list` 查看技能，用 `omp config get modelPresets` 查看预设。
+
+只装 `herdr-omp` 或安装到项目级时，可使用 OMP 原生市场命令。已添加 `chao243` 市场的用户运行 `omp plugin marketplace update chao243` 刷新清单。
 
 ```bash
 omp plugin marketplace add chao243/skills
-omp plugin install chao243-skills@chao243
+omp plugin install --scope project herdr-omp@chao243
 ```
 
-从本地仓库安装时，在本仓库根目录运行 `omp plugin marketplace add "$PWD"`，再运行同一条安装命令。安装后可用 `omp skill list` 查看技能。
+按 `herdr-omp` 技能的预设小节补齐预设。`herdr-omp` 只在 OMP 市场发布，通用技能安装器默认隐藏它。其他客户端已经通过通用插件装过的用户，可升级 `chao243-skills` 插件以移除旧副本。通过 `npx skills` 单独装过的用户可运行 `npx skills remove herdr-omp`，全局安装时加 `-g`。
 
 **GitHub Copilot CLI**
 
@@ -67,7 +77,7 @@ gemini skills install https://github.com/chao243/skills.git --path plugins/chao2
 ## 技能
 
 - [`gpt-dev`](plugins/chao243-skills/skills/gpt-dev/SKILL.md) 面向 OpenAI GPT 的开发编码准则，涵盖代码可读性、并发一致性、中文注释和交付验证。在 Claude Code、Codex 和 omp 中仅手动触发。
-- [`herdr-omp`](plugins/chao243-skills/skills/herdr-omp/SKILL.md) 通过 `hc` 在后台运行和管理 omp agent。
+- [`herdr-omp`](plugins/herdr-omp/skills/herdr-omp/SKILL.md) 仅面向 OMP，通过 `hc` 在后台运行和管理 omp agent。
 - [`maintain-agent-skills`](plugins/chao243-skills/skills/maintain-agent-skills/SKILL.md) 帮助新增、修改和验证可在多个 agent 中分发的技能。
 
 ### 手动调用开发编码准则
