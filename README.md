@@ -20,6 +20,8 @@ npx skills@latest add chao243/skills --skill maintain-agent-skills -a codex -a c
 
 默认安装到当前项目。加 `-g` 可安装到用户目录。运行 `npx skills@latest update` 更新已安装的技能。Cursor、OpenCode 等客户端的参数名见 [skills CLI 支持列表](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。
 
+Antigravity CLI（`agy`）可以用 `npx skills@latest add chao243/skills -a antigravity-cli` 把通用技能装到当前项目的 `.agents/skills/`。加 `-g` 可装到 `~/.gemini/config/skills/`。
+
 ### 原生插件
 
 如果希望由客户端管理整套技能，可以使用插件 `chao243-skills@chao243`。同一个客户端选一种安装方式即可。
@@ -37,6 +39,14 @@ claude plugin install chao243-skills@chao243
 codex plugin marketplace add chao243/skills
 codex plugin add chao243-skills@chao243
 ```
+
+**Antigravity CLI（`agy`）** 可以从 GitHub 安装通用插件。安装后用 `agy plugin list --json` 查看插件及技能。
+
+```bash
+agy plugin install https://github.com/chao243/skills/tree/main/plugins/chao243-skills
+```
+
+本地验证时，可把 URL 替换为本仓库的 `./plugins/chao243-skills`。
 
 **omp** 用仓库的安装脚本安装用户级插件 `chao243-skills@chao243` 和 `herdr-omp@chao243`，并为当前 OMP profile 补齐 `omp-fast` 和 `omp-worker`。需要 `omp` 和 Node.js。
 
@@ -76,7 +86,7 @@ gemini skills install https://github.com/chao243/skills.git --path plugins/chao2
 
 ## 技能
 
-- [`gpt-dev`](plugins/chao243-skills/skills/gpt-dev/SKILL.md) 面向 OpenAI GPT 的开发编码准则，涵盖代码可读性、并发一致性、中文注释和交付验证。在 Claude Code、Codex 和 omp 中仅手动触发。
+- [`gpt-dev`](plugins/chao243-skills/skills/gpt-dev/SKILL.md) 面向 OpenAI GPT 的开发编码准则，涵盖代码可读性、并发一致性、中文注释和交付验证。在 Claude Code、Codex、Antigravity CLI 和 omp 中仅手动触发。
 - [`herdr-omp`](plugins/herdr-omp/skills/herdr-omp/SKILL.md) 仅面向 OMP，通过 `hc` 在后台运行和管理 omp agent。
 - [`maintain-agent-skills`](plugins/chao243-skills/skills/maintain-agent-skills/SKILL.md) 帮助新增、修改和验证可在多个 agent 中分发的技能。
 
@@ -86,6 +96,7 @@ gemini skills install https://github.com/chao243/skills.git --path plugins/chao2
 | --- | --- |
 | Claude Code | 插件安装用 `/chao243-skills:gpt-dev`，独立安装用 `/gpt-dev`。 |
 | Codex | 在输入框用 `$` 选择技能，或从 `/skills` 选择。插件安装显示为 `chao243-skills:gpt-dev`，独立安装显示为 `gpt-dev`。 |
+| Antigravity CLI | 插件安装用 `/chao243-skills:gpt-dev`，独立安装用 `/gpt-dev`。已打开的会话可运行 `/skills reload` 刷新。 |
 | omp | 输入 `/skill:gpt-dev`，可在后面附上任务。 |
 
 手动触发由各客户端实现。其他客户端若没有相应的调用控制，可以在需要时让 agent 直接读取该技能的 `SKILL.md`。
@@ -94,4 +105,4 @@ gemini skills install https://github.com/chao243/skills.git --path plugins/chao2
 
 在 `plugins/chao243-skills/skills/<名称>/SKILL.md` 中写技能说明和 YAML frontmatter。`name` 与目录名一致，`description` 写明技能做什么、何时触发。随技能分发的脚本和参考资料放在同一个技能目录中。格式见 [Agent Skills 规范](https://agentskills.io/specification)。
 
-插件下的 `skills/` 目录统一分发，无需逐个登记。改动后运行 `npx skills@latest add . --list` 检查技能发现，运行 `claude plugin validate . --strict` 和 `claude plugin validate ./plugins/chao243-skills --strict` 检查市场和插件。发布插件更新时，递增 `plugins/chao243-skills/.claude-plugin/plugin.json` 的 `version`。
+插件下的 `skills/` 目录统一分发，无需逐个登记。改动后运行 `npx skills@latest add . --list` 检查技能发现，运行 `claude plugin validate . --strict` 和 `claude plugin validate ./plugins/chao243-skills --strict` 检查市场和插件，再运行 `agy plugin validate --strict ./plugins/chao243-skills` 检查 Antigravity 插件。发布通用插件更新时，同步递增 `.claude-plugin/plugin.json` 和 `.antigravity-plugin/plugin.json` 中的版本。

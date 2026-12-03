@@ -1,0 +1,11 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "chao243-skills",
+  "displayName": "Chao243 Skills",
+  "version": "0.2.2",
+  "description": "Reusable skills for AI coding agents.",
+  "author": {
+    "name": "chao243"
+  },
+  "repository": "https://github.com/chao243/skills"
+}
