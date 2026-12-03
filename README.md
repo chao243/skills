@@ -1,3 +1,76 @@
 # Skills
 
 这个仓库用于收集和维护可复用的 AI 助手技能。
+
+## 安装
+
+在要使用技能的项目目录中运行以下命令。安装器会让你选择技能和目标 agent。需要 Node.js 22.20 或更新版本。
+
+```bash
+npx skills@latest add chao243/skills
+```
+
+```bash
+# 预览仓库中的技能
+npx skills@latest add chao243/skills --list
+
+# 将一个技能装到项目中的 Codex 和 Claude Code
+npx skills@latest add chao243/skills --skill maintain-agent-skills -a codex -a claude-code
+```
+
+默认安装到当前项目。加 `-g` 可安装到用户目录。运行 `npx skills@latest update` 更新已安装的技能。Cursor、OpenCode 等客户端的参数名见 [skills CLI 支持列表](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。
+
+### 原生插件
+
+如果希望由客户端管理整套技能，可以使用插件 `chao243-skills@chao243`。同一个客户端选一种安装方式即可。
+
+**Claude Code**
+
+```bash
+claude plugin marketplace add chao243/skills
+claude plugin install chao243-skills@chao243
+```
+
+**Codex CLI**
+
+```bash
+codex plugin marketplace add chao243/skills
+codex plugin add chao243-skills@chao243
+```
+
+**omp** 默认安装到用户级。加 `--scope project` 可限定到当前项目。
+
+```bash
+omp plugin marketplace add chao243/skills
+omp plugin install chao243-skills@chao243
+```
+
+从本地仓库安装时，在本仓库根目录运行 `omp plugin marketplace add "$PWD"`，再运行同一条安装命令。安装后可用 `omp skill list` 查看技能。
+
+**GitHub Copilot CLI**
+
+```bash
+copilot plugin marketplace add chao243/skills
+copilot plugin install chao243-skills@chao243
+```
+
+**VS Code** 在 **Chat: Open Customizations** 的市场设置中添加 `chao243/skills`，再搜索并安装 `chao243-skills`。
+
+**Gemini CLI** 提供技能安装命令，更新时重新运行即可。
+
+```bash
+gemini skills install https://github.com/chao243/skills.git --path plugins/chao243-skills/skills
+```
+
+以上 GitHub 安装命令读取远程仓库中的内容。本地开发时，可从本仓库根目录运行 `npx skills@latest add . --list` 预览，或在目标项目中把 `npx skills@latest add` 的仓库参数替换为本仓库的绝对路径。
+
+## 技能
+
+- [`herdr-omp`](plugins/chao243-skills/skills/herdr-omp/SKILL.md) 通过 `hc` 在后台运行和管理 omp agent。
+- [`maintain-agent-skills`](plugins/chao243-skills/skills/maintain-agent-skills/SKILL.md) 帮助新增、修改和验证可在多个 agent 中分发的技能。
+
+## 新增技能
+
+在 `plugins/chao243-skills/skills/<名称>/SKILL.md` 中写技能说明和 YAML frontmatter。`name` 与目录名一致，`description` 写明技能做什么、何时触发。随技能分发的脚本和参考资料放在同一个技能目录中。格式见 [Agent Skills 规范](https://agentskills.io/specification)。
+
+插件下的 `skills/` 目录统一分发，无需逐个登记。改动后运行 `npx skills@latest add . --list` 检查技能发现，运行 `claude plugin validate . --strict` 和 `claude plugin validate ./plugins/chao243-skills --strict` 检查市场和插件。发布插件更新时，递增 `plugins/chao243-skills/.claude-plugin/plugin.json` 的 `version`。

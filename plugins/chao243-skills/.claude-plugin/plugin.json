@@ -1,0 +1,10 @@
+{
+  "name": "chao243-skills",
+  "version": "0.2.0",
+  "description": "Reusable skills for AI coding agents.",
+  "author": {
+    "name": "chao243"
+  },
+  "repository": "https://github.com/chao243/skills",
+  "skills": "./skills/"
+}
