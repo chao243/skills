@@ -88,9 +88,10 @@ gemini skills install https://github.com/chao243/skills.git --path plugins/chao2
 
 - [`gpt-dev`](plugins/chao243-skills/skills/gpt-dev/SKILL.md) 面向 OpenAI GPT 的开发编码准则，涵盖代码可读性、并发一致性、中文注释和交付验证。在 Claude Code、Codex、Antigravity CLI 和 omp 中仅手动触发。
 - [`herdr-omp`](plugins/herdr-omp/skills/herdr-omp/SKILL.md) 仅面向 OMP，通过 `hc` 在后台运行和管理 omp agent。
+- [`lark-notify`](plugins/chao243-skills/skills/lark-notify/SKILL.md) 仅手动调用，用已配置的飞书机器人给当前飞书 CLI 登录者发纯文本私信。
 - [`maintain-agent-skills`](plugins/chao243-skills/skills/maintain-agent-skills/SKILL.md) 帮助新增、修改和验证可在多个 agent 中分发的技能。
 
-### 手动调用开发编码准则
+### 手动调用技能
 
 | 客户端 | 安装后在对话中调用 |
 | --- | --- |
@@ -98,6 +99,8 @@ gemini skills install https://github.com/chao243/skills.git --path plugins/chao2
 | Codex | 在输入框用 `$` 选择技能，或从 `/skills` 选择。插件安装显示为 `chao243-skills:gpt-dev`，独立安装显示为 `gpt-dev`。 |
 | Antigravity CLI | 插件安装用 `/chao243-skills:gpt-dev`，独立安装用 `/gpt-dev`。已打开的会话可运行 `/skills reload` 刷新。 |
 | omp | 输入 `/skill:gpt-dev`，可在后面附上任务。 |
+
+手动调用 `lark-notify` 时，把表中的 `gpt-dev` 换成 `lark-notify`。例如，在 omp 中输入 `/skill:lark-notify 把「构建完成」发给我`。也可在仓库根目录用 `omp --skill ./plugins/chao243-skills/skills/lark-notify` 为当前会话加载。
 
 手动触发由各客户端实现。其他客户端若没有相应的调用控制，可以在需要时让 agent 直接读取该技能的 `SKILL.md`。
 
