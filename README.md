@@ -104,6 +104,10 @@ gemini skills install https://github.com/chao243/skills.git --path plugins/chao2
 
 手动触发由各客户端实现。其他客户端若没有相应的调用控制，可以在需要时让 agent 直接读取该技能的 `SKILL.md`。
 
+### 初始化 lark-notify
+
+安装技能后，在客户端手动调用 `lark-notify` 并指定任务为「初始化」。例如在 omp 中输入 `/skill:lark-notify 初始化`。技能会检查 `lark-cli`，缺失时只安装 `@larksuite/cli`，随后按需引导你在浏览器完成应用配置和用户授权。首次发送通知时也会检查这些条件。
+
 ## 新增技能
 
 在 `plugins/chao243-skills/skills/<名称>/SKILL.md` 中写技能说明和 YAML frontmatter。`name` 与目录名一致，`description` 写明技能做什么、何时触发。随技能分发的脚本和参考资料放在同一个技能目录中。格式见 [Agent Skills 规范](https://agentskills.io/specification)。
