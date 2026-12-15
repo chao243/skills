@@ -1,14 +1,14 @@
 ---
 name: maintain-agent-skills
-description: Create, update, and verify portable Agent Skills. Use when editing a SKILL.md, packaging its supporting files, or diagnosing why an agent or installer cannot discover a skill.
+description: Create, update, and verify skills for omp. Use when editing SKILL.md, packaging supporting files, or diagnosing why omp cannot discover a skill.
 ---
 
-# Maintain Agent Skills
+# Maintain omp skills
 
-1. Read the repository's skill layout and install instructions. Locate any manifests that declare skill directories explicitly. Follow the existing distribution layout so the skill is reachable through its normal install commands.
-2. Give the skill its own directory. Set `name` in `SKILL.md` to the directory name using lowercase letters, digits, and single hyphens between words. Write `description` to state the outcome and when the agent should use the skill. Put the steps, decisions, and expected result in the body.
-3. Keep referenced scripts, templates, and documents inside the skill directory and refer to them by relative path. Run the workflow from a copy of that directory to catch dependencies on the source checkout. Document any tools or inputs the workflow actually needs.
-4. Check the distribution entry points. For `skills` CLI support, run `npx skills@latest add <local-repo-path> --list` and confirm the skill appears under its expected name. If a plugin manifest enumerates skill directories, update that list when adding, moving, or removing a skill. Validate any affected plugin with its client's CLI when available.
-5. Install the skill into a temporary project for a supported target and confirm it can read the bundled files. Report the commands that passed and any targets you could only check against documentation.
+1. Read the repository's installation instructions and `.omp-plugin/marketplace.json`. Follow the plugin's `source` path and put each skill in `skills/<name>/SKILL.md` under that plugin. Register new plugins in the marketplace, not individual skills.
+2. Set `name` to the directory name using lowercase letters, digits, and single hyphens between words. In `description`, state the outcome and when omp should use the skill. For manual invocation only, set `disable-model-invocation: true` and document `/skill:<name>`. Put steps, decisions, and expected results in the body.
+3. Keep scripts, templates, and references inside the skill directory. Use relative paths and document required tools and inputs. When releasing an update, bump the plugin version in `.omp-plugin/marketplace.json`.
+4. From a temporary project with an isolated omp profile, run `omp plugin marketplace add <absolute-repo-path>` and `omp plugin install --scope project <plugin>@<marketplace>`. Check `omp plugin list --json` for the installed plugin and `omp skill list` for the skill name.
+5. Verify referenced files and run the workflow from the installed copy, not the checkout. Report the checks that passed and any steps you could not run.
 
-If a skill is missing, check for a mismatch between `name` and its directory, a `SKILL.md` outside the installed path, or an out-of-date plugin manifest. If it loads locally but fails once installed, check whether its references resolve within the installed directory.
+If a skill is missing, check that `name` matches the directory, the marketplace points to the right plugin, and the installed copy contains `skills/<name>/SKILL.md`. Refresh an existing marketplace with `omp plugin marketplace update <marketplace>` before upgrading the plugin. If it loads locally but fails once installed, check whether its references resolve within the installed directory.

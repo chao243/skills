@@ -1,8 +1,6 @@
 ---
 name: herdr-omp
 description: Run interactive omp agents in the background through herdr-core's hc CLI (no pane/TUI), then send tasks, read output, attach, and exit. Includes the omp-fast and omp-worker presets.
-metadata:
-  internal: "true"
 ---
 
 # 用 herdr-core 后台运行 omp agent

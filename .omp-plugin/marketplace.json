@@ -7,12 +7,13 @@
   "plugins": [
     {
       "name": "chao243-skills",
-      "description": "Reusable skills for AI coding agents.",
+      "version": "0.2.3",
+      "description": "Development guidelines, Lark notifications and skill maintenance for omp.",
       "source": "./plugins/chao243-skills"
     },
     {
       "name": "herdr-omp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Run omp agents in the background with herdr-core.",
       "source": "./plugins/herdr-omp"
     }
