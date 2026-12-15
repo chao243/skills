@@ -16,6 +16,12 @@
       "version": "0.1.1",
       "description": "Run omp agents in the background with herdr-core.",
       "source": "./plugins/herdr-omp"
+    },
+    {
+      "name": "cstack",
+      "version": "0.2.0",
+      "description": "面向 omp 的精简工程工作流：项目初始化、功能开发、Bug 修复、核心原则与专用执行子代理。",
+      "source": "./plugins/cstack"
     }
   ]
 }
